@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SmartphonePrice – Comparateur</title>
+  <link rel="stylesheet" href="/frontend/assets/styles.css"/>
+</head>
+<body>
+<header>
+  <h1>📱 SmartphonePrice</h1>
+  <button id="themeToggle" aria-label="Basculer le thème">🌙</button>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Rechercher un smartphone</h2>
+    <form id="searchForm">
+      <div class="grid">
+        <label>Modèle
+          <input id="q" required placeholder="Ex: iPhone 13 128GB"/>
+        </label>
+        <label>État
+          <select id="condition">
+            <option value="new">Neuf</option>
+            <option value="used">Occasion</option>
+            <option value="refurbished">Reconditionné</option>
+          </select>
+        </label>
+        <label>Code postal (optionnel)
+          <input id="postal" placeholder="Ex: 1204"/>
+        </label>
+        <label>Rayon (km)
+          <input id="radius" type="number" min="1" max="1000" value="100"/>
+        </label>
+        <label>Pays
+          <input id="country" value="CH"/>
+        </label>
+      </div>
+      <button type="submit">🔎 Lancer la recherche</button>
+    </form>
+    <p class="hint">Astuce : essaye “iPhone 13 128GB” ou “Samsung S23”.</p>
+  </section>
+
+  <section class="card" id="resultsCard" hidden>
+    <h2>Résultats</h2>
+    <div id="summary"></div>
+    <div id="results" class="list"></div>
+  </section>
+</main>
+
+<footer>
+  <small>Prototype – données simulées. Intégrations réelles Amazon/eBay/Galaxus activables plus tard.</small>
+</footer>
+
+<script src="/frontend/assets/main.js"></script>
+</body>
+</html>
